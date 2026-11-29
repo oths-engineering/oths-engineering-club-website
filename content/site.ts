@@ -43,7 +43,12 @@ export const team: { name: string; role: string; photo?: string }[] = [
   { name: "Rithvik Reddy Kolan", role: "Co President", photo: "" },
   { name: "Garrett Smith", role: "Vice President", photo: "" },
   { name: "Jhansi Karusala", role: "Head of Public Relations", photo: "" },
-  { name: "Elijah Muse-May", role: "Web Development lead", photo: "" },
+  { name: "Pablo Hernandez", role: "Technical Director", photo: "" },
+  { name: "Sarah Wang", role: "Treassurer", photo: "" },
+  { name: "Benjamin Fang", role: "Secretary", photo: "" },
+  { name: "Juwan Oh", role: "Compliance Officer", photo: "" },
+  { name: "Elijah Muse-May", role: "Software Engineering Mentor", photo: "" },
+  { name: "Vignesh Reddy Challa", role: "Mentor", photo: "" },
 ];
 
 export const membership = ["Join the Hack Club that builds the future at OTHS. No fee, no experience needed."];
