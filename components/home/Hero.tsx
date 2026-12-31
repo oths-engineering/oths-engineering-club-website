@@ -55,11 +55,13 @@ export default function Hero() {
           <Gear {...gD} dir={1} color={O} sw={2} />
           <Gear {...gE} dir={1} color={B} sw={2} />
 
-          <Trace d="M688 368 H900 L960 428 V1000" color={B} delay={0.4} dur={5} />
-          <Trace d="M283 625 H60 L0 685 V1000" color={O} delay={0.9} dur={6} />
+          <Trace d="M688 368 H900 L960 428 V980" color={B} delay={0.4} dur={5} />
+          <Trace d="M283 625 H60 L0 685 V980" color={O} delay={0.9} dur={6} />
           <Trace d="M664 230 V80 H820 L870 30 H1000" color={O} delay={1.3} dur={5.5} />
           <Node x={960} y={428} color={B} delay={0.4} />
+          <Node x={960} y={980} color={B} delay={0.4} />
           <Node x={60} y={625} color={O} delay={0.9} />
+          <Node x={0} y={980} color={O} delay={0.9} />
           <Node x={870} y={30} color={O} delay={1.3} />
         </svg>
       </div>
