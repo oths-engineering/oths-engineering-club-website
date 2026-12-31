@@ -1,11 +1,16 @@
 import "@/components/home/home.css";
 import { sanityFetch } from "@/sanity/lib/live";
-import { UPCOMING_MEETINGS_QUERY, PAST_MEETINGS_QUERY } from "@/sanity/lib/queries";
+import { client } from "@/sanity/lib/client";
+import {
+  UPCOMING_MEETINGS_QUERY,
+  PAST_MEETINGS_QUERY,
+  MEETING_GALLERY_IMAGES_QUERY,
+} from "@/sanity/lib/queries";
+import { pickRandomGalleryShots, type MeetingGalleryDoc } from "@/lib/gallery";
 import Engine from "@/components/home/Engine";
 import Backdrop from "@/components/home/Backdrop";
 import Hero from "@/components/home/Hero";
-import Ticker from "@/components/home/Ticker";
-import Stats from "@/components/home/Stats";
+import MeetingGallery from "@/components/home/MeetingGallery";
 import CircuitDivider from "@/components/home/CircuitDivider";
 import Pillars from "@/components/home/Pillars";
 import Machine from "@/components/home/Machine";
@@ -26,11 +31,19 @@ type MeetingListItem = {
   slidesUrl?: string;
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
-  const [{ data: upcoming }, { data: past }] = await Promise.all([
+  const [{ data: upcoming }, { data: past }, galleryDocs] = await Promise.all([
     sanityFetch({ query: UPCOMING_MEETINGS_QUERY }) as unknown as { data: MeetingListItem[] },
     sanityFetch({ query: PAST_MEETINGS_QUERY }) as unknown as { data: MeetingListItem[] },
+    client.fetch<MeetingGalleryDoc[]>(
+      MEETING_GALLERY_IMAGES_QUERY,
+      {},
+      { cache: "no-store", useCdn: false }
+    ),
   ]);
+  const shots = pickRandomGalleryShots(Array.isArray(galleryDocs) ? galleryDocs : [], 4);
 
   return (
     <div id="hm" className="hm">
@@ -41,8 +54,7 @@ export default async function Home() {
       <Backdrop />
       <div className="relative z-10">
         <Hero />
-        <Ticker />
-        <Stats />
+        <MeetingGallery shots={shots} />
         <CircuitDivider />
         <Pillars />
         <Machine />

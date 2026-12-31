@@ -102,9 +102,7 @@
 .hm-blink { animation: hm-blink 1.2s steps(2) infinite; }
 @keyframes hm-blink { 50% { opacity: 0.15; } }
 
-/* ---------- marquee / tick ---------- */
-.hm-marquee { animation: hm-marquee 50s linear infinite; }
-@keyframes hm-marquee { to { transform: translateX(-50%); } }
+/* ---------- tick ---------- */
 .hm-tick { display: inline-block; animation: hm-tick 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes hm-tick { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 

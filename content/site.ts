@@ -21,8 +21,6 @@ export const hero = {
   cta: "Join the club",
 };
 
-export const ticker = ["Plan", "Prototype", "Perfect"];
-
 export const stats: { value: number; suffix?: string; label: string }[] = [
   { value: 30, suffix: "+", label: "Members" },
   { value: 20, label: "Workshops planned" },

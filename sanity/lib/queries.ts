@@ -17,3 +17,12 @@ export const MEETING_SLUGS_QUERY = defineQuery(
 export const MEETING_NAV_QUERY = defineQuery(
   `*[_type == "meeting" && defined(slug.current)] | order(date desc){title, "slug": slug.current, date}`
 );
+export const MEETING_GALLERY_IMAGES_QUERY = defineQuery(
+  `*[_type == "meeting" && defined(gallery)] | order(date desc){
+    _id,
+    title,
+    "slug": slug.current,
+    date,
+    "images": gallery[]{..., "alt": coalesce(alt, "")}
+  }`
+);
